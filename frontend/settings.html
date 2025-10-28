@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurações - Calendário de Trabalho</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body class="settings-page">
+  <div class="settings-container">
+    <div class="settings-header">
+      <button id="back-to-calendar" class="btn btn-secondary btn-with-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        Voltar ao Calendário
+      </button>
+      <h1 class="settings-title">Configurações</h1>
+    </div>
+    
+    <div class="settings-card">
+    
+    <div class="settings-card">
+
+    <div class="settings-content">
+      <div class="form-group">
+        <label for="settings-name">Nome:</label>
+        <input type="text" id="settings-name" class="form-input">
+      </div>
+
+      <div class="form-group">
+        <label for="settings-schedule-type">Tipo de Escala:</label>
+        <select id="settings-schedule-type" class="form-input">
+          <option value="12x36">12x36</option>
+          <option value="5x2">5x2 (Segunda a Sexta)</option>
+          <option value="6x1">6x1</option>
+          <option value="4x3">4x3</option>
+          <option value="fixed">Dias Fixos</option>
+          <option value="custom">Personalizado</option>
+        </select>
+      </div>
+
+      <div id="settings-12x36-type" class="config-section hidden">
+        <div class="form-group">
+          <label>Dias de trabalho:</label>
+          <div class="option-selector">
+            <label class="option-label">
+              <input type="radio" name="12x36-type" class="settings-12x36" value="odd"> 
+              <span class="option-text">Dias Ímpares</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="12x36-type" class="settings-12x36" value="even">
+              <span class="option-text">Dias Pares</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="settings-fixed-days" class="config-section hidden">
+        <div class="form-group">
+          <label>Dias de trabalho:</label>
+          <div class="weekday-selector">
+            <label><input type="checkbox" class="settings-weekday" value="0"> Domingo</label>
+            <label><input type="checkbox" class="settings-weekday" value="1"> Segunda</label>
+            <label><input type="checkbox" class="settings-weekday" value="2"> Terça</label>
+            <label><input type="checkbox" class="settings-weekday" value="3"> Quarta</label>
+            <label><input type="checkbox" class="settings-weekday" value="4"> Quinta</label>
+            <label><input type="checkbox" class="settings-weekday" value="5"> Sexta</label>
+            <label><input type="checkbox" class="settings-weekday" value="6"> Sábado</label>
+          </div>
+        </div>
+      </div>
+
+      <div id="settings-6x1-rest" class="config-section hidden">
+        <div class="form-group">
+          <label>Dia de folga fixo:</label>
+          <div class="weekday-selector">
+            <label><input type="radio" name="rest-day" class="settings-rest-day" value="0"> Domingo</label>
+            <label><input type="radio" name="rest-day" class="settings-rest-day" value="1"> Segunda</label>
+            <label><input type="radio" name="rest-day" class="settings-rest-day" value="2"> Terça</label>
+            <label><input type="radio" name="rest-day" class="settings-rest-day" value="3"> Quarta</label>
+            <label><input type="radio" name="rest-day" class="settings-rest-day" value="4"> Quinta</label>
+            <label><input type="radio" name="rest-day" class="settings-rest-day" value="5"> Sexta</label>
+            <label><input type="radio" name="rest-day" class="settings-rest-day" value="6"> Sábado</label>
+          </div>
+        </div>
+      </div>
+
+      <div id="settings-custom-pattern" class="config-section hidden">
+        <div class="form-group">
+          <label for="settings-pattern-length">Duração do ciclo (dias):</label>
+          <input type="number" id="settings-pattern-length" class="form-input" min="2" max="30" value="7">
+          <button id="settings-generate-pattern" class="btn btn-secondary">Gerar Padrão</button>
+        </div>
+        <div id="settings-pattern-editor" class="pattern-editor"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="settings-start-date">Data de início:</label>
+        <input type="date" id="settings-start-date" class="form-input">
+      </div>
+
+      <div class="form-group">
+        <label for="settings-work-start">Horário de início:</label>
+        <input type="time" id="settings-work-start" class="form-input">
+      </div>
+
+      <div class="form-group">
+        <label for="settings-work-end">Horário de término:</label>
+        <input type="time" id="settings-work-end" class="form-input">
+      </div>
+
+      <div class="settings-actions">
+        <div class="settings-actions-left">
+          <button id="reset-account" class="btn btn-danger">Resetar conta</button>
+          <button id="go-onboarding" class="btn btn-link">Refazer onboarding</button>
+        </div>
+        <div class="settings-actions-right">
+          <button id="save-settings" class="btn btn-primary">Salvar</button>
+        </div>
+      </div>
+    </div><!-- end settings-card -->
+  </div><!-- end settings-container -->
+
+  <script src="userManager.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

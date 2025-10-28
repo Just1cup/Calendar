@@ -1,0 +1,1 @@
+.env, dist, node_modules, build, .DS_Store, *.log, coverage, .vscode, .idea

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calendário de Trabalho</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="app-root">
+  <div class="app-header">
+    <div class="header-content">
+      <h1 class="app-title">Calendário de Trabalho</h1>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" aria-pressed="false" title="Alternar tema">
+          <svg id="theme-icon-light" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="theme-icon-dark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display: none;">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <button id="settings-btn" class="icon-btn" title="Configurações">
+          <img src="../assets/Config.png" data-light="../assets/Config.png" data-dark="../assets/Config-dark-mode.png" alt="Configurações" class="icon-img" />
+        </button>
+
+        <button id="logout-btn" class="icon-btn" title="Sair">
+          <img src="../assets/logout.png" data-light="../assets/logout.png" data-dark="../assets/logout-dark-mode.png" alt="Sair" class="icon-img" />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="logout-dialog" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="logout-title" class="modal-title">Confirmar Saída</h2>
+        <button class="close-btn" data-dismiss="logout">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Tem certeza que deseja sair do sistema?</p>
+      </div>
+      <div class="modal-footer">
+        <button id="confirm-logout" class="btn btn-danger">Sim, sair</button>
+        <button class="btn btn-secondary" data-dismiss="logout">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+  <div class="app-container">
+    <main class="main-panel" id="main-panel">
+      <div id="calendar-container" class="calendar-grid" aria-label="Calendário mensal"></div>
+    </main>
+
+    <aside id="notes-sidebar" class="notes-sidebar" aria-labelledby="notes-heading">
+      <div class="notes-header">
+        <h2 id="notes-heading">Anotações</h2>
+        <div id="notes-count" class="notes-count" aria-live="polite">0</div>
+      </div>
+      <div id="notes-summary" class="notes-summary" role="list"></div>
+    </aside>
+  </div>
+
+  <!-- Context menu for notes -->
+  <div id="note-ctxmenu" class="context-menu hidden" role="menu" aria-hidden="true">
+    <button id="ctx-open" class="ctx-item" role="menuitem">Abrir</button>
+    <button id="ctx-erase" class="ctx-item" role="menuitem">Apagar</button>
+  </div>
+
+  <!-- Note modal -->
+  <div id="note-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-date">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-date" class="modal-title">Anotação</h2>
+        <button id="close-modal" class="close-btn" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <textarea id="note-text" class="note-textarea" placeholder="Digite sua anotação aqui..." rows="6"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button id="save-note" class="btn btn-primary">Salvar</button>
+        <button id="delete-note" class="btn btn-secondary">Apagar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="userManager.js"></script>
+  <script src="calendar.js"></script>
+</body>
+</html>
