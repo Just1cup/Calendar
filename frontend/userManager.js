@@ -139,19 +139,16 @@ const WorkScheduleCalculator = {
 
     switch (user.scheduleType) {
       case '12x36': {
-        // Get the current day number (1-31)
+      
         const dayOfMonth = checkDate.getDate();
 
-        // If customPattern is set for 12x36, it contains 'odd' or 'even'
+    
         if (user.customPattern === 'odd' || user.customPattern === 'even') {
-          // Determine whether the previous month (relative to checkDate) had 31 days.
-          // If so, the parity should be inverted for the current month (carry-over of the extra day).
-          // To get the previous month's length, create a date for day 0 of current month.
+      
           const prevMonthLastDay = new Date(checkDate.getFullYear(), checkDate.getMonth(), 0).getDate();
           const invert = prevMonthLastDay === 31;
 
-          // Compute effective preference for this month
-          let effective = user.customPattern; // 'odd' or 'even'
+          let effective = user.customPattern; 
           if (invert) {
             effective = effective === 'odd' ? 'even' : 'odd';
           }
@@ -159,8 +156,6 @@ const WorkScheduleCalculator = {
           if (effective === 'odd') return dayOfMonth % 2 === 1;
           return dayOfMonth % 2 === 0;
         }
-
-        // Default behavior if no preference is set (alternating based on start date)
         const pos = mod(daysDiff, 2);
         return pos === 0;
       }
@@ -172,18 +167,16 @@ const WorkScheduleCalculator = {
 
       case '6x1': {
         const dayOfWeek = checkDate.getDay();
-        // If customPattern is set for 6x1, it contains the rest day (0-6)
         if (user.customPattern && typeof user.customPattern === 'number') {
           return dayOfWeek !== user.customPattern;
         }
-        // Default behavior if no rest day is set
         const pos = mod(daysDiff, 7);
         return pos !== 6;
       }
 
       case '4x3': {
         const pos = mod(daysDiff, 7);
-        return pos < 4; // first 4 days work
+        return pos < 4;
       }
 
       case 'custom': {
